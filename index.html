@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="theme-dark">
+    <div class="app">
+      <div class="converter-card">
+        <!-- Theme toggle -->
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle theme"
+        >
+          <span class="theme-icon">🌙</span>
+        </button>
+
+        <header class="converter-header">
+          <h1>Currency Converter</h1>
+          <p>Convert between US Dollars, Euros and Israeli New Shekels.</p>
+        </header>
+
+        <form id="converter-form" class="converter-form">
+          <div class="field-group">
+            <label for="amount">Amount</label>
+            <div class="amount-input-wrapper">
+              <span class="currency-symbol" id="currency-symbol">$</span>
+              <input
+                type="number"
+                step="0.01"
+                id="amount"
+                placeholder="0.00"
+                autocomplete="off"
+                inputmode="decimal"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="fromCurrency">From currency</label>
+            <div class="select-wrapper">
+              <select id="fromCurrency">
+                <option value="USD" data-symbol="$">USD — US Dollar</option>
+                <option value="EUR" data-symbol="€">EUR — Euro</option>
+                <option value="ILS" data-symbol="₪">
+                  ILS — Israeli New Shekel
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Convert</button>
+          <p class="helper-text"></p>
+          <p class="error-message" id="error"></p>
+        </form>
+
+        <section class="results" id="results">
+          <h2>Converted amounts</h2>
+          <div class="result-grid">
+            <div class="result-card">
+              <div class="result-label">
+                <span class="flag">🇺🇸</span>
+                <span>US Dollar (USD)</span>
+              </div>
+              <p class="result-value">
+                <span class="symbol">$</span>
+                <span id="usdValue">0.00</span>
+              </p>
+            </div>
+
+            <div class="result-card">
+              <div class="result-label">
+                <span class="flag">🇪🇺</span>
+                <span>Euro (EUR)</span>
+              </div>
+              <p class="result-value">
+                <span class="symbol">€</span>
+                <span id="eurValue">0.00</span>
+              </p>
+            </div>
+
+            <div class="result-card">
+              <div class="result-label">
+                <span class="flag">🇮🇱</span>
+                <span>Israeli New Shekel (ILS)</span>
+              </div>
+              <p class="result-value">
+                <span class="symbol">₪</span>
+                <span id="ilsValue">0.00</span>
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
